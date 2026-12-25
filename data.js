@@ -1,61 +1,61 @@
 // Everything here was read from isec.my on 25 December 2026. Edit this file to update the site.
-const PHOTO = 'https://www.isec.my/wp-content/uploads/';
-// name | role | focus areas (keys) | centre key | languages (codes) | photo path
+const PHOTO = 'doctors/'; // photos copied from isec.my on 25 December 2026
+// name | role | focus areas (keys) | centre key | languages (codes) | photo file in doctors/
 // focus: cat cataract, cor cornea, gla glaucoma, ref refractive, ret retina, ocu oculoplastics, pae paediatric, squ squint, uve uveitis
 // languages: E English, B Bahasa Malaysia, M Mandarin, C Cantonese, H Hokkien, K Hakka, T Tamil, I Iban, O Teochew, S Thai, R Russian
 const DOCTORS = `
-Dr. Wong Jun Shyan|Retinal and vitreous diseases, cataract|ret cat|kl|EBMC|2019/09/DR-WONG-FB-1.jpg
-Dr. Choong Yee Fong|Paediatric ophthalmology, strabismus, refractive surgery|pae squ ref cat|kl|EBM|2019/09/DR-CHOONG-FB.jpg
-Dr. Then Kong Yong|Cornea and external eye diseases, cataract|cor cat|kl|EBMCH|2019/09/DR-THEN-FB-1.jpg
-Dr. Michael S. H. Law|Cornea, LASIK and refractive surgery|cor ref cat|kl|EBMC|2019/09/DR-MICHAEL-FB.jpg
-Dr. Chan Jan Bond|Refractive and cataract surgery|ref cat|kl|EBMC|2019/09/DR-CHAN-FB.jpg
-Dr. Barkeh Jumaat|Vitreoretinal surgery, cataract|ret cat|kl|EB|2019/09/DR-BARKEH-FB.jpg
-Dr. Fang Seng Kheong|Glaucoma, cataract|gla cat|kl|EBHC|2019/09/DR-FANG-FB.jpg
-Dr. Kok Howe Sen|Uveitis, medical retina, cataract|uve ret cat|kl|EBHC|2021/03/Dr-Kok-999x1067-1.jpg
-Dr. Lim Kian Seng|Vitreoretinal surgery, cataract|ret cat|kl|EBMH|2019/09/DR-LIM-FB.jpg
-Dr. Kamala Devi Lingam|Oculoplastic, orbital and reconstructive surgery|ocu|kl|EB|2019/09/DR-KAMALA-FB.jpg
-Dr. Ronald Arun Das|Vitreoretinal surgery, cataract|ret cat|kl|EB|2019/09/DR-RONALD-FB.jpg
-Datin Dr. Teoh Su Lin|Refractive and cataract surgery|ref cat|kl|EB|2019/09/DR-TEOH-FB.jpg
-Dr. Gan Eng Hui|Glaucoma, cataract|gla cat|kl|EBMCH|2019/09/DR-GAN-FB-1.jpg
-Dr. Ho Whye Onn|Cataract, vitreoretinal and cornea surgery|cat ret cor|kl|EBCMHK|2019/09/DR-HO-FB.jpg
-Dr. Azura Ramlee|Paediatric ophthalmology, strabismus, cataract|pae squ cat|kl|EB|2021/02/Dr-Azura-e1689316867849.jpg
-Dr. Sangeetha Tharmathurai|Paediatric ophthalmology, strabismus|pae squ|kl|EBT|2026/10/Dr-Sangeetha-white-bg.webp
-Dr. Kavitha R. Saravanamuthu|Oculoplastic, orbital and lacrimal surgery|ocu|kl|EBT|2026/10/Dr-Kavitha-white-bg.webp
-Dr. Nor Ismarudi Ismail|Vitreoretinal surgery, cataract|ret cat|kl|EB|2026/05/WhatsApp-Image-2026-05-13-at-10.00.03.webp
-Dr. Chua Shee Wen|General ophthalmology, paediatric interest|pae|kl|EBMC|2026/05/Dr-Chua-ISEC-KL.webp
-Dr. Tan Chai Keong|Glaucoma|gla|kl|EMBKC|2025/02/Dr-CK-Tan-1.png
-Dr. Seow Shu Yee|Cataract and laser refractive surgery|cat ref|kl|EMB|2025/05/Dr-Seow-scaled.jpg
-Dr. Nicholas Goh Ee Pian|Comprehensive ophthalmology, cataract|cat|kl klang|EMBHC|2024/03/Dr_Nicholas_Goh-scaled.jpg
-Dr. Cheah May Hong|Consultant anaesthetist||kl|EB|2019/09/DR-CHEAH-FB.jpg
-Ms. Tang Shin Ying|Chief optometrist||kl|EBM|2019/09/SHIN-YING-FB.jpg
-Ms. Anne Tang CK|Optometrist||kl|EB|2019/09/ANNE-FB.jpg
-Ms. Sherlene Kee|Orthoptist||kl|EMCOHB|2023/03/sherlene-e1689057869390.png
-Dr. Alan Ang Jin Soon|Vitreoretinal surgery, cataract|ret cat|penang|EB|2019/09/DR-ALAN-FB-1.jpg
-Dr. Tsiang Ung|Paediatric, strabismus and oculoplastic surgery, cataract|pae squ ocu cat|penang|EB|2018/01/image_5e9b2473.webp
-Dr. Adrian Tey|Cornea, glaucoma and refractive surgery|cor gla ref cat|penang|EBHC|2019/09/DR-ADRIAN-FB-1.jpg
-Dr. Neoh Yee Ling|Laser refractive, ICL and cataract surgery|ref cat|penang|EMBHC|2023/10/dr_neoh-yee-ling.jpeg
-Dr. Robert Yeo Kim Chuan|Comprehensive ophthalmology, cataract|cat|melaka|EB|2019/09/DR-ROBERT-FB.jpg
-Dr. Danny Wong|Retinal and vitreous diseases, cataract|ret cat|melaka|EB|2019/09/DR-DANNY-FB.jpg
-Dr. Liu Han Seng|LASIK, refractive and cataract surgery|ref cat|melaka|EB|2019/09/DR-LIU-FB.jpg
-Dr. Ang Wen Jeat, Peter|Glaucoma, cataract and refractive surgery|gla cat ref|melaka|EBMH|2023/03/Dr-Ang-Wen-Jeat-SSEC-1-e1689058005972.png
-Dr. Ivan Cheng En Yoo|Comprehensive ophthalmology, cataract|cat|melaka|EBM|2023/12/Dr-Ivan-latest-scaled.jpg
-Dr. Alene Ng Ker Hsin|Oculoplastic, cataract and refractive surgery|ocu cat ref|melaka|EBMCHSR|2024/01/half-body-scaled.jpg
-Dr. Chua Chung Nen|Oculoplastic surgery, cataract|ocu cat|sibu kuching|EMBH|2019/09/DR-CHUA-FB.jpg
-Dr. Intan Anak Gudom|Cataract and comprehensive ophthalmology|cat|kuching|EBI|2023/12/dr_intan_anak_gudom.jpeg
-Dr. Tan Siow Wei|Oculoplastic surgery, cataract|ocu cat|johor|EMCB|2022/07/dr_tan_siow_wei.jpeg
-Dr. Terrence Teo Bin Hoo|Comprehensive ophthalmology, cataract|cat|johor|EMB|2024/12/Dr.-Terrence-Teo-Bin-Hoo-1.jpg
-Dr. Tham Han Shu|Cataract surgery|cat|johor|EMB|2025/02/Dr_Tham.jpg
-Dr. Loh Ui Lyn|Comprehensive ophthalmology, cataract|cat|seremban|EMB|2026/09/Dr-Loh-Ui-Lyn-500x531-1.webp
-Dr. Ng Lay Hui|Ophthalmology and eye surgery||seremban|EMB|2026/09/Dr-Ng-Lay-Hui-500x531-1.webp
-Dr. Shin Hoy Choong|LASIK and ICL surgery|ref|ipoh|EMCB|2022/08/Dr-Shin-Ipoh-Eye-2.png
-Dr. Jane Foo Mei Li|Vitreoretinal surgery|ret|ipoh|EMCB|2022/06/Dr-Foo.png
-Dr. Long Li Ying|Comprehensive ophthalmology, cataract|cat|ipoh|EMCB|2024/07/WhatsApp-Image-2024-06-04-at-11.40.41-AM1-1.jpeg
-Dr. Yong Ked Sheong|Ophthalmology||ipoh|EMCB|2022/07/Dr-Yong-e1689316815465.png
-Dr. Chan Suet Mei|Ophthalmology||ipoh|EMCB|2022/11/Dr-Chan-Suet-Mei-New.jpg
-Dr. Michael Cheng Heng Liang|Ophthalmology||ipoh|EMCB|2022/12/Dr-Michael-Cheng-Close-up-2-e1689316909881.png
-Dr. Ong Wu Zhuan|Ophthalmology||ipoh|EMCBH|2025/04/Dr-Ong-Wu-Zhuan-Ipoh.png
-Dr. Chong Soh Yee|Ophthalmology||ipoh|EMCBK|2025/04/Dr-Chong-Soh-Yee-Ipoh.png
-Ms. Izzah Azreena|Optometrist and ocularist||ipoh|EB|2019/09/IZZAH-FB.jpg
+Dr. Wong Jun Shyan|Retinal and vitreous diseases, cataract|ret cat|kl|EBMC|dr-wong-jun-shyan.jpg
+Dr. Choong Yee Fong|Paediatric ophthalmology, strabismus, refractive surgery|pae squ ref cat|kl|EBM|dr-choong-yee-fong.jpg
+Dr. Then Kong Yong|Cornea and external eye diseases, cataract|cor cat|kl|EBMCH|dr-then-kong-yong.jpg
+Dr. Michael S. H. Law|Cornea, LASIK and refractive surgery|cor ref cat|kl|EBMC|dr-michael-s-h-law.jpg
+Dr. Chan Jan Bond|Refractive and cataract surgery|ref cat|kl|EBMC|dr-chan-jan-bond.jpg
+Dr. Barkeh Jumaat|Vitreoretinal surgery, cataract|ret cat|kl|EB|dr-barkeh-jumaat.jpg
+Dr. Fang Seng Kheong|Glaucoma, cataract|gla cat|kl|EBHC|dr-fang-seng-kheong.jpg
+Dr. Kok Howe Sen|Uveitis, medical retina, cataract|uve ret cat|kl|EBHC|dr-kok-howe-sen.jpg
+Dr. Lim Kian Seng|Vitreoretinal surgery, cataract|ret cat|kl|EBMH|dr-lim-kian-seng.jpg
+Dr. Kamala Devi Lingam|Oculoplastic, orbital and reconstructive surgery|ocu|kl|EB|dr-kamala-devi-lingam.jpg
+Dr. Ronald Arun Das|Vitreoretinal surgery, cataract|ret cat|kl|EB|dr-ronald-arun-das.jpg
+Datin Dr. Teoh Su Lin|Refractive and cataract surgery|ref cat|kl|EB|datin-dr-teoh-su-lin.jpg
+Dr. Gan Eng Hui|Glaucoma, cataract|gla cat|kl|EBMCH|dr-gan-eng-hui.jpg
+Dr. Ho Whye Onn|Cataract, vitreoretinal and cornea surgery|cat ret cor|kl|EBCMHK|dr-ho-whye-onn.jpg
+Dr. Azura Ramlee|Paediatric ophthalmology, strabismus, cataract|pae squ cat|kl|EB|dr-azura-ramlee.jpg
+Dr. Sangeetha Tharmathurai|Paediatric ophthalmology, strabismus|pae squ|kl|EBT|dr-sangeetha-tharmathurai.jpg
+Dr. Kavitha R. Saravanamuthu|Oculoplastic, orbital and lacrimal surgery|ocu|kl|EBT|dr-kavitha-r-saravanamuthu.jpg
+Dr. Nor Ismarudi Ismail|Vitreoretinal surgery, cataract|ret cat|kl|EB|dr-nor-ismarudi-ismail.jpg
+Dr. Chua Shee Wen|General ophthalmology, paediatric interest|pae|kl|EBMC|dr-chua-shee-wen.jpg
+Dr. Tan Chai Keong|Glaucoma|gla|kl|EMBKC|dr-tan-chai-keong.jpg
+Dr. Seow Shu Yee|Cataract and laser refractive surgery|cat ref|kl|EMB|dr-seow-shu-yee.jpg
+Dr. Nicholas Goh Ee Pian|Comprehensive ophthalmology, cataract|cat|kl klang|EMBHC|dr-nicholas-goh-ee-pian.jpg
+Dr. Cheah May Hong|Consultant anaesthetist||kl|EB|dr-cheah-may-hong.jpg
+Ms. Tang Shin Ying|Chief optometrist||kl|EBM|ms-tang-shin-ying.jpg
+Ms. Anne Tang CK|Optometrist||kl|EB|ms-anne-tang-ck.jpg
+Ms. Sherlene Kee|Orthoptist||kl|EMCOHB|ms-sherlene-kee.jpg
+Dr. Alan Ang Jin Soon|Vitreoretinal surgery, cataract|ret cat|penang|EB|dr-alan-ang-jin-soon.jpg
+Dr. Tsiang Ung|Paediatric, strabismus and oculoplastic surgery, cataract|pae squ ocu cat|penang|EB|dr-tsiang-ung.jpg
+Dr. Adrian Tey|Cornea, glaucoma and refractive surgery|cor gla ref cat|penang|EBHC|dr-adrian-tey.jpg
+Dr. Neoh Yee Ling|Laser refractive, ICL and cataract surgery|ref cat|penang|EMBHC|dr-neoh-yee-ling.jpg
+Dr. Robert Yeo Kim Chuan|Comprehensive ophthalmology, cataract|cat|melaka|EB|dr-robert-yeo-kim-chuan.jpg
+Dr. Danny Wong|Retinal and vitreous diseases, cataract|ret cat|melaka|EB|dr-danny-wong.jpg
+Dr. Liu Han Seng|LASIK, refractive and cataract surgery|ref cat|melaka|EB|dr-liu-han-seng.jpg
+Dr. Ang Wen Jeat, Peter|Glaucoma, cataract and refractive surgery|gla cat ref|melaka|EBMH|dr-ang-wen-jeat-peter.jpg
+Dr. Ivan Cheng En Yoo|Comprehensive ophthalmology, cataract|cat|melaka|EBM|dr-ivan-cheng-en-yoo.jpg
+Dr. Alene Ng Ker Hsin|Oculoplastic, cataract and refractive surgery|ocu cat ref|melaka|EBMCHSR|dr-alene-ng-ker-hsin.jpg
+Dr. Chua Chung Nen|Oculoplastic surgery, cataract|ocu cat|sibu kuching|EMBH|dr-chua-chung-nen.jpg
+Dr. Intan Anak Gudom|Cataract and comprehensive ophthalmology|cat|kuching|EBI|dr-intan-anak-gudom.jpg
+Dr. Tan Siow Wei|Oculoplastic surgery, cataract|ocu cat|johor|EMCB|dr-tan-siow-wei.jpg
+Dr. Terrence Teo Bin Hoo|Comprehensive ophthalmology, cataract|cat|johor|EMB|dr-terrence-teo-bin-hoo.jpg
+Dr. Tham Han Shu|Cataract surgery|cat|johor|EMB|dr-tham-han-shu.jpg
+Dr. Loh Ui Lyn|Comprehensive ophthalmology, cataract|cat|seremban|EMB|dr-loh-ui-lyn.jpg
+Dr. Ng Lay Hui|Ophthalmology and eye surgery||seremban|EMB|dr-ng-lay-hui.jpg
+Dr. Shin Hoy Choong|LASIK and ICL surgery|ref|ipoh|EMCB|dr-shin-hoy-choong.jpg
+Dr. Jane Foo Mei Li|Vitreoretinal surgery|ret|ipoh|EMCB|dr-jane-foo-mei-li.jpg
+Dr. Long Li Ying|Comprehensive ophthalmology, cataract|cat|ipoh|EMCB|dr-long-li-ying.jpg
+Dr. Yong Ked Sheong|Ophthalmology||ipoh|EMCB|dr-yong-ked-sheong.jpg
+Dr. Chan Suet Mei|Ophthalmology||ipoh|EMCB|dr-chan-suet-mei.jpg
+Dr. Michael Cheng Heng Liang|Ophthalmology||ipoh|EMCB|dr-michael-cheng-heng-liang.jpg
+Dr. Ong Wu Zhuan|Ophthalmology||ipoh|EMCBH|dr-ong-wu-zhuan.jpg
+Dr. Chong Soh Yee|Ophthalmology||ipoh|EMCBK|dr-chong-soh-yee.jpg
+Ms. Izzah Azreena|Optometrist and ocularist||ipoh|EB|ms-izzah-azreena.jpg
 `.trim().split('\n').map(l => { const [name, role, focus, centre, langs, photo] = l.split('|');
   return { name, role, focus: focus.split(' ').filter(Boolean), centre: centre.split(' '), langs: [...langs], photo: PHOTO + photo }; });
 
