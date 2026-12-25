@@ -34,7 +34,7 @@ if ($('#lens')) {
 }
 
 /* the eye model, used by both pages. A camera is centre x, centre y, width and ring size */
-const PARTS = { lens: [272, 345, 430, 84], vitreous: [440, 338, 862, 196] };
+const PARTS = { lens: [272, 345, 430, 84], vitreous: [440, 338, 862, 196], cornea: [166, 350, 430, 92], uvea: [258, 350, 563, 128], macula: [627, 350, 430, 46] };
 let cam, want, paintEye;
 if ($('#eye')) {
   const svg = $('#eye'), op = !!$('#svc');
@@ -78,7 +78,7 @@ if ($('#kinds')) {
 
 /* doctor: pick a specialty and the eye shows where it is */
 if ($('.pick')) {
-  want = PARTS.vitreous; cam = want; $('#where').textContent = t('The retina and vitreous'); const plate = $('.treats .plate');
+  const first = $('.pick button').dataset; want = PARTS[first.part]; cam = want; $('#where').textContent = t(first.where); const plate = $('.treats .plate');
   $('.pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; want = PARTS[b.dataset.part]; $('#where').textContent = t(b.dataset.where); $$('.pick li').forEach(l => { const on = l.contains(b); l.classList.toggle('on', on); l.querySelector('button').setAttribute('aria-pressed', on); }); };
   jobs.push(vh => { const r = plate.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) paintEye(); });
   const me = DOCTORS.find(x => x.name === $('#bform').dataset.doc); $('#langs').textContent = list(me.langs.map(l => t(LANGS[l])));

@@ -397,6 +397,61 @@ As listed by ISEC. Dr. Wong is also a member of the Retina Society, USA. == 数�
 Others who treat the retina in Kuala Lumpur == 吉隆坡其他视网膜医生 == Doktor retina lain di Kuala Lumpur
 Cross-section of the eye, highlighting the part being treated == 眼睛剖面图，标出治疗的部位 == Keratan rentas mata yang menunjukkan bahagian yang dirawat
 Hello ISEC, I’d like an appointment with {x} in {c}.\\nWhen: {w} == 您好 ISEC，我想预约{c}的 {x}。\\n时间：{w} == Helo ISEC, saya ingin membuat janji temu dengan {x} di {c}.\\nMasa: {w}
+Dr. Then Kong Yong | ISEC International Specialist Eye Centre == Dr. Then Kong Yong | ISEC 国际专科眼科中心 == Dr. Then Kong Yong | ISEC International Specialist Eye Centre
+Dr. Kok Howe Sen | ISEC International Specialist Eye Centre == Dr. Kok Howe Sen | ISEC 国际专科眼科中心 == Dr. Kok Howe Sen | ISEC International Specialist Eye Centre
+Dr. Then Kong Yong == Dr. Then Kong Yong == Dr. Then Kong Yong
+Dr. Kok Howe Sen == Dr. Kok Howe Sen == Dr. Kok Howe Sen
+Consultant ophthalmologist == 眼科顾问医生 == Pakar perunding oftalmologi
+Cornea, external eye and cataract specialist == 眼角膜、外眼及白内障专科医生 == Pakar kornea, mata luaran dan katarak
+Book with Dr. Then == 预约 Dr. Then == Tempah dengan Dr. Then
+What Dr. Then treats == Dr. Then 的诊治范围 == Rawatan oleh Dr. Then
+Cornea and external eye diseases == 眼角膜与外眼疾病 == Penyakit kornea dan mata luaran
+The cornea is the clear window at the front of the eye. External eye diseases affect the parts around it, such as the white of the eye and the eyelids. == 眼角膜是眼睛最前面的透明“窗口”。外眼疾病影响它周围的部位，例如眼白和眼睑。 == Kornea ialah tingkap jernih di hadapan mata. Penyakit mata luaran melibatkan bahagian di sekelilingnya, seperti bahagian putih mata dan kelopak mata.
+Everything you see passes through the cornea first. == 您看到的一切，都先经过眼角膜。 == Semua yang anda lihat melalui kornea dahulu.
+When it’s scarred or changes shape, sight blurs. ISEC’s cornea treatments include corneal transplant, cross-linking for keratoconus, and pterygium surgery. == 眼角膜留疤或变形时，视力会变得模糊。ISEC 的眼角膜治疗包括角膜移植、圆锥角膜交联治疗和翼状胬肉手术。 == Apabila kornea berparut atau berubah bentuk, penglihatan menjadi kabur. Rawatan kornea di ISEC termasuk pemindahan kornea, cross-linking untuk keratokonus dan pembedahan pterigium.
+A blank eye-drop bottle, glasses and a glass of water on a bedside table == 床头柜上的空白眼药水瓶、眼镜和一杯水 == Botol titisan mata tanpa label, cermin mata dan segelas air di atas meja sisi katil
+Could it be dry eye? == 会不会是干眼症？ == Mungkinkah mata kering?
+Many of our patients have dry eye. These are the common signs. If they don’t go away, have your eyes checked. == 我们有许多病人患有干眼症。以下是常见症状。如果症状持续，请检查眼睛。 == Ramai pesakit kami mengalami mata kering. Inilah tanda-tanda biasa. Jika ia tidak hilang, dapatkan pemeriksaan mata.
+A gritty feeling == 有沙砾感 == Rasa berpasir
+Or a feeling that something is in your eye. == 或觉得眼睛里有东西。 == Atau rasa seperti ada sesuatu di dalam mata.
+Watery eyes == 流眼泪 == Mata berair
+A sore, dry surface can make your eyes water more. == 眼表干涩不适时，反而会更常流泪。 == Permukaan mata yang kering dan tidak selesa boleh membuat mata lebih berair.
+Mucus in the morning == 早晨有黏液分泌物 == Lendir pada waktu pagi
+You may notice it when you wake up. == 醒来时可能会发现。 == Anda mungkin menyedarinya apabila bangun tidur.
+Qualified in the United Kingdom == 在英国取得专业资格 == Berkelayakan dari United Kingdom
+Medical degree, master’s and specialist training certificate, all from the UK. == 医学学位、硕士学位和专科培训证书均在英国取得。 == Ijazah perubatan, sarjana dan sijil latihan pakar, semuanya dari UK.
+University of London == 伦敦大学 == University of London
+Master of Science == 理学硕士 == Sarjana Sains
+London == 伦敦 == London
+Certificate of Completion of Training == 专科培训完成证书（CCT） == Sijil Tamat Latihan Pakar (CCT)
+United Kingdom == 英国 == United Kingdom
+Others who treat the cornea in Kuala Lumpur == 吉隆坡其他眼角膜医生 == Doktor kornea lain di Kuala Lumpur
+Uveitis, medical retina and cataract specialist == 葡萄膜炎、内科视网膜及白内障专科医生 == Pakar uveitis, retina perubatan dan katarak
+Book with Dr. Kok == 预约 Dr. Kok == Tempah dengan Dr. Kok
+What Dr. Kok treats == Dr. Kok 的诊治范围 == Rawatan oleh Dr. Kok
+Uveitis and eye inflammation == 葡萄膜炎与眼部炎症 == Uveitis dan keradangan mata
+Inflammation in the eye’s middle layer, which includes the iris. It can also affect the layers next to it. == 眼球中间层（包括虹膜）的炎症，也可能影响相邻的组织层。 == Keradangan pada lapisan tengah mata, termasuk iris. Ia juga boleh melibatkan lapisan di sebelahnya.
+A scan shows what’s happening at the back of your eye. == 一次扫描，看清眼底的情况。 == Imbasan menunjukkan apa yang berlaku di bahagian belakang mata anda.
+ISEC’s retinal tests include OCT scans and fluorescein angiography. Treatments include anti-VEGF therapy. == ISEC 的视网膜检查包括 OCT 扫描和荧光血管造影，治疗包括抗 VEGF 治疗。 == Ujian retina di ISEC termasuk imbasan OCT dan angiografi fluorescein. Rawatan termasuk terapi anti-VEGF.
+A person with silver hair reading a book by a bright window == 一位银发人士在明亮的窗边看书 == Seorang berambut perak membaca buku di tepi tingkap yang cerah
+Could it be uveitis? == 会不会是葡萄膜炎？ == Mungkinkah uveitis?
+You may not have all of these signs, and they can be mild or severe. Uveitis needs prompt treatment, so have them checked soon. == 您不一定会出现所有症状，轻重也因人而异。葡萄膜炎需要及时治疗，请尽快检查。 == Anda mungkin tidak mengalami semua tanda ini, dan tahapnya boleh ringan atau teruk. Uveitis perlu dirawat segera, jadi dapatkan pemeriksaan secepat mungkin.
+Blurred sight with floaters == 视线模糊并有飞蚊 == Penglihatan kabur dengan bintik terapung
+Small spots or threads that drift across what you see. == 小黑点或细丝在视线中飘动。 == Bintik atau benang halus yang bergerak merentasi penglihatan anda.
+Light hurts your eyes == 光线让眼睛疼痛 == Cahaya menyakitkan mata
+Bright rooms or sunshine feel painful. == 明亮的房间或阳光会让您感到疼痛。 == Bilik terang atau cahaya matahari terasa menyakitkan.
+A red eye == 眼睛发红 == Mata merah
+Slightly pink or very red. == 可能微微发红，也可能很红。 == Sedikit merah atau sangat merah.
+Qualified in Ireland, then Moorfields in London == 在爱尔兰取得资格，后于伦敦 Moorfields 深造 == Berkelayakan dari Ireland, kemudian Moorfields di London
+Two fellowships at Moorfields Eye Hospital: one in uveitis, one in medical retina. == 在 Moorfields 眼科医院完成两项专科培训：葡萄膜炎和内科视网膜。 == Dua latihan felo di Moorfields Eye Hospital: satu dalam uveitis, satu dalam retina perubatan.
+Medical degree (MB BCh BAO) == 医学学士学位（MB BCh BAO） == Ijazah perubatan (MB BCh BAO)
+Royal College of Surgeons in Ireland == 爱尔兰皇家外科学院 == Royal College of Surgeons in Ireland
+Licentiate of the Royal Colleges of Physicians and Surgeons == 皇家内科及外科学院执业资格 == Lesen Royal Colleges of Physicians and Surgeons
+Ireland == 爱尔兰 == Ireland
+Fellow of the Royal College of Ophthalmologists == 皇家眼科医学院院士 == Felo Royal College of Ophthalmologists
+Fellowship in uveitis == 葡萄膜炎专科培训 == Latihan felo uveitis
+Moorfields Eye Hospital, London == 伦敦 Moorfields 眼科医院 == Moorfields Eye Hospital, London
+Fellowship in medical retina == 内科视网膜专科培训 == Latihan felo retina perubatan
 Your first visit | ISEC International Specialist Eye Centre == 初次就诊 | ISEC 国际专科眼科中心 == Lawatan pertama anda | ISEC International Specialist Eye Centre
 Your first visit, from start to finish. == 初次就诊，全程了解。 == Lawatan pertama anda, dari mula hingga akhir.
 Allow up to an hour. Here’s what to bring and what will happen. == 请预留最多一小时。以下是需要携带的物品和就诊过程。 == Peruntukkan masa sehingga sejam. Inilah yang perlu dibawa dan apa yang akan berlaku.

@@ -60,7 +60,7 @@ Ms. Izzah Azreena|Optometrist and ocularist||ipoh|EB|ms-izzah-azreena.jpg
   return { name, role, focus: focus.split(' ').filter(Boolean), centre: centre.split(' '), langs: [...langs], photo: PHOTO + photo }; });
 
 // doctors who have their own page
-const PAGES = { 'Dr. Wong Jun Shyan': 'dr-wong-jun-shyan.html' };
+const PAGES = { 'Dr. Wong Jun Shyan': 'dr-wong-jun-shyan.html', 'Dr. Then Kong Yong': 'dr-then-kong-yong.html', 'Dr. Kok Howe Sen': 'dr-kok-howe-sen.html' };
 
 const LANGS = { E:'English', B:'Bahasa Malaysia', M:'Mandarin', C:'Cantonese', H:'Hokkien', K:'Hakka', T:'Tamil', I:'Iban', O:'Teochew', S:'Thai', R:'Russian' };
 
