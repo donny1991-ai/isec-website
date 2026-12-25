@@ -52,8 +52,8 @@ function lids(t) { // returns [picture, opacity] to lay over the open eye
   return [null, 0];
 }
 // the pictures further down wait until the eye is open, or until you scroll: unpacking them mid-opening makes it stutter
-let t0 = 0, more = false; const rest = async () => { if (more) return; more = true; for (const n of ['iris', 'lens', 'city', 'haze']) await load(n); };
-Promise.all(['eye', 'closed', ...(frames ? ['lids'] : [])].map(load)).then(() => { t0 = performance.now(); cv.classList.add('on'); });
+let t0 = 0, more = false, early; const rest = async () => { if (more) return; more = true; for (const n of ['iris', 'lens', 'city', 'haze']) await load(n); };
+Promise.all(['eye', 'closed', ...(frames ? ['lids'] : [])].map(load)).then(() => { t0 = performance.now(); cv.classList.add('on'); early = ['iris', 'lens', 'city', 'haze'].map(n => { const im = new Image(); im.src = `film/${n}${small ? '-m' : ''}.jpg`; return im; }); }); // download now, unpack later
 const cl = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, x) => a + (b - a) * x, ez = (a, b, x) => a * Math.pow(b / a, cl(x));
 let p = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0, W = 1, hx = .5, hy = .28;
 const size = () => { const d = Math.min(devicePixelRatio, 1.75), w = cv.clientWidth, h = cv.clientHeight; W = Math.max(w, h * 16 / 9); hx = w / W / 2; hy = h / W / 2; cv.width = w * d; cv.height = h * d; gl.viewport(0, 0, cv.width, cv.height); };
