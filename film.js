@@ -6,12 +6,15 @@ if (matchMedia('(prefers-reduced-motion:reduce)').matches) { $('say1').remove();
 const gl = cv.getContext('webgl', { alpha: false, antialias: false });
 if (!gl) { still.src = 'film/eye.jpg'; $('say1').remove(); $('say2').remove(); cv.remove(); hero.style.height = '100svh'; return; }
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}';
-const FS = `precision highp float;varying vec2 v;uniform vec2 h;uniform sampler2D A,B,C;uniform vec4 a,b;uniform vec4 m;uniform vec4 k;uniform float lid;
+const FS = `precision highp float;varying vec2 v;uniform vec2 h;uniform sampler2D A,B,C;uniform vec4 a,b;uniform vec4 m;uniform vec4 k;uniform float lid;uniform vec2 fr;
 // a,b: anchor in the picture (xy), zoom, shift down. m: circle radius, softness, opacity, glass strength. k: blur inside the circle, how far the glass has faded, mouse
 vec2 at(vec2 q,vec4 s){return s.xy+vec2(q.x,(q.y-s.w)*1.7778)/s.z;}
 vec3 soft(vec2 u,float w){vec3 c=texture2D(C,u).rgb;for(int i=1;i<24;i++){float f=float(i);c+=texture2D(C,u+vec2(cos(f*2.4),sin(f*2.4)*1.7778)*sqrt(f/24.)*w).rgb;}return c/24.;}
+// phones: 30 frames of the lids opening sit in one picture, 6 across and 5 down, covering the middle 42% of the scene. fr: frame number, 1 when in use
+vec3 cell(float i,vec2 l){return texture2D(C,(vec2(mod(i,6.),floor(i/6.))+l)/vec2(6.,5.)).rgb;}
+vec3 lids(vec2 u){if(fr.y<.5)return texture2D(C,u).rgb;vec2 l=clamp(vec2((u.x-.2927)/.4198,u.y),.003,.997);float i=floor(fr.x);return mix(cell(i,l),cell(min(i+1.,29.),l),fr.x-i);}
 void main(){vec2 q=vec2(v.x,-v.y)*h+k.zw;vec2 ua=at(q,a);vec3 col=texture2D(A,ua).rgb;
- if(lid>0.)col=mix(col,texture2D(C,ua).rgb,lid);
+ if(lid>0.)col=mix(col,lids(ua),lid);
  vec2 c=vec2(q.x,q.y-a.w);float r=length(c),e=smoothstep(m.x+m.y,m.x-m.y,r)*m.z;
  if(e>0.){float g=m.w*pow(clamp(r/max(m.x,.001),0.,1.),6.);vec2 d=q*(1.-g*.13);vec3 o=vec3(texture2D(B,at(d,b)).r,texture2D(B,at(d*(1.-g*.012),b)).g,texture2D(B,at(d*(1.-g*.024),b)).b);
   if(k.x>0.){vec3 z=soft(at(d,b),k.x*.010);o=mix(o,mix(z,vec3(1),.12*k.x),smoothstep(0.,.45,k.x));}
@@ -19,25 +22,38 @@ void main(){vec2 q=vec2(v.x,-v.y)*h+k.zw;vec2 ua=at(q,a);vec3 col=texture2D(A,ua
  gl_FragColor=vec4(col,1);}`;
 const pr = gl.createProgram(); for (const [ty, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); }
 gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
-const U = Object.fromEntries(['h', 'A', 'B', 'C', 'a', 'b', 'm', 'k', 'lid'].map(n => [n, gl.getUniformLocation(pr, n)])); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.C, 2);
-const T = {}, small = Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio, 2) < 1500 || innerWidth < 760;
-const load = n => new Promise(ok => { const im = new Image(); im.onload = () => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-  for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); T[n] = x; ok(); }; im.onerror = ok; im.src = `film/${n}${small ? '-m' : ''}.jpg`; });
-// eye.mp4: the eye opens (0 to OPEN seconds), then a blink cut from the same footage. If it can't play, the closed still fades to the open one.
-const OPEN = 85 / 24, vid = document.createElement('video'); vid.muted = vid.playsInline = true; vid.preload = 'auto'; vid.src = `film/eye${small ? '-m' : ''}.mp4`;
+const U = Object.fromEntries(['h', 'A', 'B', 'C', 'a', 'b', 'm', 'k', 'lid', 'fr'].map(n => [n, gl.getUniformLocation(pr, n)])); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.C, 2);
+const T = {}, { small, frames } = window.FILM;
+const load = n => new Promise(ok => { const im = new Image(); im.onload = async () => { try { await im.decode(); } catch {} const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+  for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); T[n] = x; ok(); }; im.onerror = ok; im.src = n === 'lids' ? 'film/lids.jpg' : `film/${n}${small ? '-m' : ''}.jpg`; });
+// Wide screens play eye.mp4: the eye opens (0 to OPEN seconds), then a blink cut from the same footage. If it can't play, the closed still fades to the open one.
+// Phones never use the video: iPhones load it only once told to play, and refuse to in Low Power Mode. They step through the frames in lids.jpg instead.
+const OPEN = 85 / 24, vid = document.createElement('video'); vid.muted = vid.playsInline = true; if (!frames) { vid.preload = 'auto'; vid.src = `film/eye${small ? '-m' : ''}.mp4`; }
 let vt = null, state = 'wait', next = 0, shown = false;
 const grab = () => { if (vid.readyState < 2 || vid.seeking) return false; gl.activeTexture(gl.TEXTURE3); if (!vt) { vt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vt); for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); }
   gl.bindTexture(gl.TEXTURE_2D, vt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); return true; };
+let began = 0, fr = 0;
+function steps(t) { // the same, from the still frames: open once, then blink now and then by running a few frames back and forth
+  if (!T.lids) return ['closed', 1 - ss(0, .6, t)];
+  if (state === 'wait') { if (t < .12) return ['closed', 1]; state = 'open'; began = t; }
+  if (state === 'open') { fr = Math.min(29, (t - began) * 25); if (fr >= 29) { state = 'rest'; next = t + 4; } return ['lids', 1 - ss(23, 29, fr)]; }
+  if (state === 'rest') { if (t < next) return [null, 0]; state = 'blink'; began = t; }
+  const b = (t - began) / .42; if (b >= 1) { state = 'rest'; next = t + 5 + Math.random() * 4; return [null, 0]; }
+  fr = 22 - 15 * (b < .4 ? ss(0, .4, b) : 1 - ss(.4, 1, b)); return ['lids', Math.min(ss(0, .12, b), 1 - ss(.86, 1, b))];
+}
 function lids(t) { // returns [picture, opacity] to lay over the open eye
+  if (frames) return steps(t);
   const c = vid.currentTime;
-  if (state === 'wait') { if (vid.readyState >= 3) { state = 'open'; vid.play().catch(() => { state = 'fail'; next = t; }); } else if (t > 3) { state = 'fail'; next = t; } return ['closed', 1]; }
+  if (state === 'wait') { state = 'open'; vid.play().catch(() => { state = 'fail'; next = t; }); return ['closed', 1]; }
   if (state === 'fail') return ['closed', 1 - ss(0, .5, t - next)];
-  if (state === 'open') { if (c > OPEN - .06) { vid.pause(); state = 'rest'; next = t + 4; return [null, 0]; } if (c > 0 && grab()) shown = true; return shown ? [vt, 1 - ss(OPEN - .5, OPEN - .08, c)] : ['closed', 1]; }
+  if (state === 'open') { if (!shown && t > 4) { state = 'fail'; next = t; } if (c > OPEN - .06) { vid.pause(); state = 'rest'; next = t + 4; return [null, 0]; } if (c > 0 && grab()) shown = true; return shown ? [vt, 1 - ss(OPEN - .5, OPEN - .08, c)] : ['closed', 1]; }
   if (state === 'rest') { if (t > next) { state = 'blink'; shown = false; vid.currentTime = OPEN + .02; vid.play().catch(() => { state = 'done'; }); } return [null, 0]; }
   if (state === 'blink') { if (vid.ended || c > vid.duration - .03) { state = 'rest'; next = t + 5 + Math.random() * 4; return [null, 0]; } if (c >= OPEN && grab()) shown = true; return shown ? [vt, Math.min(ss(OPEN, OPEN + .09, c), 1 - ss(vid.duration - .16, vid.duration - .04, c))] : [null, 0]; }
   return [null, 0];
 }
-let t0 = 0; Promise.all(['eye', 'closed'].map(load)).then(() => { t0 = performance.now(); cv.classList.add('on'); return Promise.all(['iris', 'lens', 'city', 'haze'].map(load)); });
+// the pictures further down wait until the eye is open, or until you scroll: unpacking them mid-opening makes it stutter
+let t0 = 0, more = false; const rest = async () => { if (more) return; more = true; for (const n of ['iris', 'lens', 'city', 'haze']) await load(n); };
+Promise.all(['eye', 'closed', ...(frames ? ['lids'] : [])].map(load)).then(() => { t0 = performance.now(); cv.classList.add('on'); });
 const cl = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, x) => a + (b - a) * x, ez = (a, b, x) => a * Math.pow(b / a, cl(x));
 let p = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0, W = 1, hx = .5, hy = .28;
 const size = () => { const d = Math.min(devicePixelRatio, 1.75), w = cv.clientWidth, h = cv.clientHeight; W = Math.max(w, h * 16 / 9); hx = w / W / 2; hy = h / W / 2; cv.width = w * d; cv.height = h * d; gl.viewport(0, 0, cv.width, cv.height); };
@@ -71,10 +87,11 @@ const pace = p => { const i = Math.max(1, PACE.findIndex(q => p <= q[0])), [a, b
   say($('say1'), ss(.385, .42, u) * (1 - ss(.475, .505, u)), (1 - ss(.385, .422, u)) * 22);
   say($('say2'), ss(.625, .66, u), (1 - ss(.625, .67, u)) * 20);
   if (!t0) return;
+  if (!more && (p > .004 || state === 'rest' || t > 5)) rest();
   const s = shot(u, t), have = T[s.A] ? s : { ...s, A: 'eye', m: [0, .01, 0, 0] };
-  const [pic, on] = s.lid ? lids(t) : [null, 0], lid = on * (1 - ss(.004, .03, u)), C = pic === 'closed' ? T.closed : pic || (s.lid || !T.haze ? T.closed : T.haze);
+  const [pic, on] = s.lid ? lids(t) : [null, 0], lid = on * (1 - ss(.004, .03, u)), C = typeof pic === 'string' ? T[pic] : pic || (s.lid || !T.haze ? T.closed : T.haze);
   [T[have.A], T[s.B] || T.eye, C].forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
   gl.uniform2f(U.h, hx, hy); gl.uniform4fv(U.a, s.a); gl.uniform4fv(U.b, s.b); gl.uniform4f(U.m, have.m[0], have.m[1], T[s.B] ? have.m[2] : 0, have.m[3]);
-  gl.uniform4f(U.k, s.blur || 0, s.clear || 0, mx * .008, my * .006); gl.uniform1f(U.lid, lid); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.uniform4f(U.k, s.blur || 0, s.clear || 0, mx * .008, my * .006); gl.uniform1f(U.lid, lid); gl.uniform2f(U.fr, fr, pic === 'lids' ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
 })(0);
 })();

@@ -37,7 +37,9 @@ try{if(sessionStorage.place){const r=document.documentElement;r.classList.add('s
 <main>
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="stage">
-    <img class="film" src="film/eye.jpg" alt=""><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('img.film').src='film/closed.jpg'</script><canvas class="film" id="film" aria-hidden="true"></canvas>
+    <img class="film" alt=""><script>/* which pictures the opening needs, asked for right away. Phones held upright open the eye from still frames, others from a video */
+window.FILM={small:Math.max(innerWidth,innerHeight*16/9)*Math.min(devicePixelRatio,2)<1500||innerWidth<760,frames:innerWidth<760&&innerWidth/innerHeight<.7};
+{const m=FILM.small?'-m':'',im=document.querySelector('img.film');if(matchMedia('(prefers-reduced-motion:reduce)').matches)im.src=`film/eye${m}.jpg`;else{im.fetchPriority='high';im.src=`film/closed${m}.jpg`;for(const u of [`eye${m}.jpg`,...(FILM.frames?['lids.jpg']:[])]){const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='film/'+u;document.head.append(l)}}}</script><canvas class="film" id="film" aria-hidden="true"></canvas>
     <div class="open" id="open">
       <h1>A specialist for every part of the eye.</h1>
       <div class="lede">
