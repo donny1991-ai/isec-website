@@ -44,7 +44,12 @@ $('#jump').onclick = e => { const i = SERVICES.findIndex(s => s.k === e.target.d
 $('#svc').addEventListener('focusin', e => { const i = rows.indexOf(e.target.closest('#svc>li')); if (turn && e.target !== rows[i] && i !== act) topic(i); });
 
 /* a real iris that dilates: the shader keeps the rim still and slides the fibres outwards as the pupil opens */
+// phones may drop the drawing at any time (switching apps, low memory): the round photo behind it shows until it can be drawn again
 function iris(cv) {
+  let draw = irisDraw(cv); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); draw = () => {}; cv.style.background = ''; cv.style.opacity = .999; });
+  cv.addEventListener('webglcontextrestored', () => { cv.width = 1; draw = irisDraw(cv); }); return R => draw(R);
+}
+function irisDraw(cv) {
   const gl = cv.getContext('webgl'); if (!gl) return () => {};
   const pr = gl.createProgram(); [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D T;uniform float R;
 void main(){vec2 q=vec2(v.x,-v.y)*1.03;float r=length(q),n=.25+(r-R)/(1.-R)*.75;vec2 d=q/max(r,.001)*n*.2365;vec3 c=texture2D(T,vec2(.498,.5)+d*vec2(1.,1.7778)).rgb;

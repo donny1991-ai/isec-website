@@ -1,10 +1,13 @@
 // The opening, drawn in one shader. Scroll drives a single forward move: eye, iris, through the pupil, into a lens that holds Kuala Lumpur out of focus, then through the glass into the city.
 // Each frame shows a base picture and, inside a circle that belongs to the scene (the iris, the pupil, the lens), the next one.
-(() => {
+(function boot(again) {
 const $ = id => document.getElementById(id), still = document.querySelector('img.film'), hero = $('hero'), cv = $('film');
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) { $('say1').remove(); $('say2').remove(); cv.remove(); return; }
 const gl = cv.getContext('webgl', { alpha: false, antialias: false });
 if (!gl) { still.src = 'film/eye.jpg'; $('say1').remove(); $('say2').remove(); cv.remove(); hero.style.height = '100svh'; return; }
+// phones may drop the drawing at any time (switching apps, low memory). The open eye shows as a plain picture until it can be drawn again
+let dead = false; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; still.src = `film/eye${window.FILM.small ? '-m' : ''}.jpg`; cv.classList.remove('on'); }, { once: true });
+cv.addEventListener('webglcontextrestored', () => boot(true), { once: true });
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}';
 const FS = `precision highp float;varying vec2 v;uniform vec2 h;uniform sampler2D A,B,C;uniform vec4 a,b;uniform vec4 m;uniform vec4 k;uniform float lid;uniform vec2 fr;
 // a,b: anchor in the picture (xy), zoom, shift down. m: circle radius, softness, opacity, glass strength. k: blur inside the circle, how far the glass has faded, mouse
@@ -29,7 +32,7 @@ const load = n => new Promise(ok => { const im = new Image(); im.onload = async 
 // Wide screens play eye.mp4: the eye opens (0 to OPEN seconds), then a blink cut from the same footage. If it can't play, the closed still fades to the open one.
 // Phones never use the video: iPhones load it only once told to play, and refuse to in Low Power Mode. They step through the frames in lids.jpg instead.
 const OPEN = 85 / 24, vid = document.createElement('video'); vid.muted = vid.playsInline = true; if (!frames) { vid.preload = 'auto'; vid.src = `film/eye${small ? '-m' : ''}.mp4`; }
-let vt = null, state = 'wait', next = 0, shown = false;
+let vt = null, state = again ? 'rest' : 'wait', next = again ? 4 : 0, shown = false;
 const grab = () => { if (vid.readyState < 2 || vid.seeking) return false; gl.activeTexture(gl.TEXTURE3); if (!vt) { vt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vt); for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); }
   gl.bindTexture(gl.TEXTURE_2D, vt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); return true; };
 let began = 0, fr = 0;
@@ -78,7 +81,7 @@ function shot(p, t) {
 const PACE = [[0, 0], [.385, .36], [.443, .42], [.604, .475], [.725, .60], [.80, .665], [1, .70]];
 const pace = p => { const i = Math.max(1, PACE.findIndex(q => p <= q[0])), [a, b] = PACE[i - 1], [c, d] = PACE[i]; return mix(b, d, (p - a) / (c - a)); };
 (function frame(now) {
-  requestAnimationFrame(frame);
+  if (dead) return; requestAnimationFrame(frame);
   const r = hero.getBoundingClientRect(); if (r.bottom < 0 && last) return;
   const dt = Math.min(.05, (now - last) / 1000 || .016), t = t0 ? (now - t0) / 1000 : 0; last = now;
   p += (cl(-r.top / (r.height - innerHeight)) - p) * (1 - Math.exp(-dt * 6)); mx += (tx - mx) * dt * 4; my += (ty - my) * dt * 4;
