@@ -56,7 +56,12 @@ summary:after{content:"";flex:none;width:13px;height:13px;margin:-6px 6px 0 0;bo
 .trip{margin-top:88px}.wideshot{margin-top:120px;position:relative;height:min(640px,72vh);overflow:hidden;display:grid;align-items:center;background:#e8f0f8}.wideshot img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:70% 50%;translate:0 var(--py,0)}.wideshot:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#fffffff2,#ffffffbf 36%,#fff0 62%)}.wideshot .wrap{position:relative;z-index:2}.wideshot h2{max-width:9.5em}
 .apply{padding-bottom:120px}.apply .panel{padding:56px;border-radius:28px;background:linear-gradient(105deg,#f6ead6,#fdf9f2 42%,#e4effb);display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;align-items:center}.apply .panel>div{display:grid;gap:16px}.apply .lines li{font-size:23px;padding:14px 0;border-color:#10254d1f}
 /* personal data */
-.evenly{align-items:center}.uses .photo+.lead .lines{margin-top:10px}.uses{padding:110px 0 0}.privacy .apply{padding-top:110px}
+.uses .photo+.lead .lines{margin-top:10px}.uses{padding:96px 0 0}.privacy :is(.apply,.ask){padding-top:96px}
+/* short lists sit two by two under their heading, so no side is left empty */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:34px}.quad li,.quad li:first-child{border-top:1px solid var(--line);padding:22px 0 26px}
+@media(min-width:761px){.evenly{align-items:stretch}.evenly .photo{aspect-ratio:auto;min-height:380px;position:relative}.evenly .photo img{position:absolute;inset:0}
+/* beside a long list, the heading follows you down */
+:is(.ask,.signs,.after,.plan,.path) .grid2>:first-child{position:sticky;top:120px;align-self:start}}
 @media(min-width:761px){.careers .intro img{width:136%;max-width:none}.careers .intro h1{max-width:6.4em}}
 @media(max-width:1080px){.meet .wrap{gap:36px}.facts{grid-template-columns:1fr 1fr}.papers ul{gap:0 28px}}
 @media(max-width:760px){
@@ -70,6 +75,6 @@ summary{font-size:21px;padding:17px 0}details p{padding-right:0}.bform:is(.one,.
 .papers{padding:64px 0}.papers ul{grid-template-columns:1fr}.count1{gap:20px}.count1 b{font-size:112px}.count1 h2{font-size:30px}.person .doctors{padding-top:64px}
 .intro{display:block;min-height:0;background:#fff}.cataract .turn{--pic:calc(100svh - 392px)}.intro img{display:block;position:relative;height:46svh;object-position:var(--fx,60%) 50%}.intro:before{inset:auto;top:calc(46svh - 90px);left:0;right:0;height:92px;background:linear-gradient(#fff0,#fff)}.intro .wrap{padding:12px 0 0;gap:14px}.intro p{font-size:19px}
 .bring,.hour,.nights,.plan,.perks,.apply{padding-top:72px}.bring .grid2,.nights .grid2,.perks .grid2,.hour .grid2{gap:28px}.dial{position:static}.dial svg{width:230px}.big3 li{grid-template-columns:72px 1fr;gap:16px}.big3 b{font-size:70px}.trip{margin-top:56px}.wideshot{margin-top:72px;height:540px;align-items:end}.wideshot img{object-position:66% 50%}.wideshot:before{background:linear-gradient(#fff0 46%,#ffffffd9 66%,#fff 88%)}.wideshot .wrap{padding-bottom:20px}.apply{padding-bottom:72px}.apply .panel{grid-template-columns:1fr;padding:32px 24px;border-radius:24px}:is(.day,.treats) #where{font-size:18px;left:14px;bottom:10px;padding:5px 14px 7px}
-.uses,.privacy .apply{padding-top:64px}
+.uses,.privacy :is(.apply,.ask){padding-top:64px}.quad{grid-template-columns:1fr;margin-top:20px}.quad li,.quad li:first-child{padding:15px 0}.quad li:first-child{border:0}
 }
 @media(prefers-reduced-motion:reduce){.drip path,.probe circle,.bits path{opacity:1}}

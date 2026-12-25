@@ -512,6 +512,8 @@ What does this website remember about me? == 本网站会记住我的哪些资�
 Only the language you chose, and that stays on your own device. The booking form doesn’t save your answers. == 只有您选择的语言，而且只保存在您自己的设备上。预约表格不会保存您的回答。 == Hanya bahasa yang anda pilih, dan ia kekal pada peranti anda sendiri. Borang tempahan tidak menyimpan jawapan anda.
 Which ISEC companies does this cover? == 这适用于哪些 ISEC 公司？ == Syarikat ISEC manakah yang diliputi?
 ISEC Sdn. Bhd. and its related and affiliated companies. == ISEC Sdn. Bhd. 及其关联和附属公司。 == ISEC Sdn. Bhd. serta syarikat berkaitan dan sekutunya.
+Can’t find your answer? Send us a message and we’ll help. == 没找到答案？给我们发信息，我们会协助您。 == Tidak jumpa jawapan? Hantar mesej dan kami akan membantu.
+Ask on WhatsApp == 用 WhatsApp 询问 == Tanya melalui WhatsApp
 Two recent character references == 两份近期品格推荐信 == Dua surat rujukan peribadi yang terkini
 From people who know you through work. == 由工作上认识您的人撰写。 == Daripada orang yang mengenali anda melalui kerja.
 `;
