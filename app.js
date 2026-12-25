@@ -45,12 +45,12 @@ $('#svc').addEventListener('focusin', e => { const i = rows.indexOf(e.target.clo
 
 /* a real iris that dilates: the shader keeps the rim still and slides the fibres outwards as the pupil opens */
 function iris(cv) {
-  const gl = cv.getContext('webgl', { premultipliedAlpha: false }); if (!gl) return () => {};
+  const gl = cv.getContext('webgl'); if (!gl) return () => {};
   const pr = gl.createProgram(); [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D T;uniform float R;
-void main(){vec2 q=vec2(v.x,-v.y)*1.03;float r=length(q),n=.25+(r-R)/(1.-R)*.75;vec2 d=q/max(r,.001)*n*.2437;vec3 c=texture2D(T,vec2(.498,.5)+d*vec2(1.,1.7778)).rgb;
+void main(){vec2 q=vec2(v.x,-v.y)*1.03;float r=length(q),n=.25+(r-R)/(1.-R)*.75;vec2 d=q/max(r,.001)*n*.2365;vec3 c=texture2D(T,vec2(.498,.5)+d*vec2(1.,1.7778)).rgb;
 c*=mix(.55,1.,smoothstep(R,R+.10,r));c=mix(c,vec3(.02,.02,.03),smoothstep(R+.012,R-.012,r));
 c+=vec3(1.,.98,.95)*(.75*smoothstep(.15,.02,length((q-vec2(-.34,-.40))*vec2(1.,1.25)))+.16*smoothstep(.55,0.,length(q-vec2(.40,.52))));
-gl_FragColor=vec4(c,smoothstep(1.,.975,r));}`]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); });
+float o=smoothstep(1.,.975,r);gl_FragColor=vec4(clamp(c,0.,1.)*o,o);}`]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); });
   gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const l = gl.getAttribLocation(pr, 'p'), u = gl.getUniformLocation(pr, 'R'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
   let ok = false; const im = new Image(); im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); cv.style.background = 'none'; ok = true; }; im.src = 'film/iris.jpg';
