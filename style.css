@@ -157,6 +157,7 @@ footer{padding:72px 0 80px}footer .wrap{display:grid;gap:10px}footer .logo{margi
 @media(max-width:1240px) and (min-width:761px){.bform{grid-template-columns:1fr 1fr}}
 @media(max-width:1080px){.top{gap:8px}}
 .count{opacity:0;translate:0 26px;transition:opacity .6s,translate .9s cubic-bezier(.2,.8,.2,1)}.count.in{opacity:1;translate:none}
+main{transition:opacity .45s ease}.hop main{opacity:0;transition-duration:.22s}main>section:focus{outline:none}
 .phoneonly{display:none}
 /* phones */
 @media(max-width:760px){

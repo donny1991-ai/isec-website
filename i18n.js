@@ -556,6 +556,19 @@ const hours = h => { if (!DAY || !h) return h; h = h.replace('call for current h
     addEventListener('DOMContentLoaded', () => { back(); Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => { back(); setTimeout(() => { root.classList.add('fading'); root.classList.remove('swap'); setTimeout(() => root.classList.remove('fading'), 600); }, 60); }); }); }
 })();
 
+// Long jumps fade straight to their place. Scrolling would race through every pinned scene on the way
+const HOP = { calm: matchMedia('(prefers-reduced-motion:reduce)').matches, busy: false };
+function hop(where, done) { // where() gives the page position to land on
+  const root = document.documentElement; if (HOP.busy) return;
+  if (Math.abs(where() - scrollY) < innerHeight * 1.2) { scrollTo({ top: where() }); done?.(); return; }
+  HOP.busy = true; root.classList.add('hop'); const land = () => scrollTo({ top: where(), behavior: 'instant' });
+  setTimeout(() => { land(); done?.(); setTimeout(() => { land(); root.classList.remove('hop'); HOP.busy = false; }, HOP.calm ? 0 : 120); }, HOP.calm ? 0 : 230);
+}
+const topOf = e => () => e.id === 'hero' ? 0 : e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'); if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+  const to = a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (!to) return; ev.preventDefault();
+  hop(topOf(to), () => { if (!to.matches('a,button,input,[tabindex]')) to.tabIndex = -1; to.focus({ preventScroll: true }); if (location.hash !== a.hash) history.pushState(null, '', a.hash); }); });
+
 // Numbers that count up once, one after another, when they come into view. Used by every page
 function countUp(els) {
   if (!els.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;

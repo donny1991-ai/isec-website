@@ -41,7 +41,7 @@ $('#jump').innerHTML = [...new Set(SERVICES.map(s => s.k))].map(k => `<button da
 // the picture and the words hold still while you scroll, and change one topic at a time. Short screens and reduced motion keep the plain list
 const atlas = $('.atlas'), deck = $('.deck'), N = rows.length; let turn = false;
 const hold = () => { turn = !still && innerHeight >= 560; atlas.classList.toggle('turn', turn); }; hold(); addEventListener('resize', hold);
-const topic = i => scrollTo({ top: scrollY + atlas.getBoundingClientRect().top + (atlas.offsetHeight - deck.offsetHeight) * (i + .4) / N });
+const topic = i => hop(() => scrollY + atlas.getBoundingClientRect().top + (atlas.offsetHeight - deck.offsetHeight) * (i + .4) / N);
 $('#jump').onclick = e => { const i = SERVICES.findIndex(s => s.k === e.target.dataset.k); if (i < 0) return; const r = rows[i]; if (turn) topic(i); else r.scrollIntoView({ block: innerWidth > 760 ? 'center' : 'start' }); r.tabIndex = -1; r.focus({ preventScroll: true }); };
 $('#svc').addEventListener('focusin', e => { const i = rows.indexOf(e.target.closest('#svc>li')); if (turn && e.target !== rows[i] && i !== act) topic(i); });
 
@@ -197,9 +197,9 @@ let sat2 = 0; // how far along the current leg the line is drawn
 function go(k) { if (!touring) return pick(k); parked = Math.round(stopAt(k)); scrollTo({ top: parked, behavior: 'instant' }); sy = scrollY; pick(k); }
 if (still) $('#centres .head p').textContent = t('Pick a city to fly there. All Malaysian centres close on Sundays and public holidays.');
 const fit = () => { mw = land.clientWidth; mh = land.clientHeight; pins.forEach(b => b.w = 0); flight = null; view0 = goal(picked); plan(); clear(); paint(view0); }; addEventListener('resize', fit); document.fonts?.ready.then(fit); fit();
-map.onclick = e => { const b = e.target.closest('[data-k]'); if (b) return go(b.dataset.k); const g = e.target.closest('[data-docs]'); if (g) { $('#f2').value = g.dataset.docs; $('#f1').value = $('#f3').value = ''; all = false; docs(); $('#doctors').scrollIntoView(); } const o = e.target.closest('[data-book]'); if (o) { $('#b2').value = o.dataset.book; book(); } };
+map.onclick = e => { const b = e.target.closest('[data-k]'); if (b) return go(b.dataset.k); const g = e.target.closest('[data-docs]'); if (g) { $('#f2').value = g.dataset.docs; $('#f1').value = $('#f3').value = ''; all = false; docs(); hop(topOf($('#doctors'))); } const o = e.target.closest('[data-book]'); if (o) { $('#b2').value = o.dataset.book; book(); } };
 $('#fcities').innerHTML = CENTRES.map(c => `<a href="#centres" data-city="${c.k}">${t(c.city)}</a>`).join('');
-$('#fcities').onclick = e => { const k = e.target.dataset.city; if (!k) return; if (touring) { e.preventDefault(); scrollTo({ top: stopAt(k) }); } else pick(k, true); };
+$('#fcities').onclick = e => { const k = e.target.dataset.city; if (!k) return; if (touring) { e.preventDefault(); hop(() => stopAt(k)); } else pick(k, true); };
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); map.classList.add('in'); if (!touring) pick('kl', true); } }, { threshold: .12 }).observe(map);
 requestAnimationFrame(tour);
 
