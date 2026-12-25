@@ -21,11 +21,9 @@ else { $('#moveTitle').textContent = t('Our Kuala Lumpur centre has moved.'); $(
 /* what people come in with, in their words. Used by the jump buttons and the booking form */
 const ABOUT = { gen: 'I’m not sure, or a general check', cat: 'Cataract', ref: 'LASIK or laser vision correction', ret: 'Retina, floaters or diabetes', gla: 'Glaucoma', cor: 'Cornea or eye surface', ocu: 'Eyelids', pae: 'A child’s eyes', squ: 'Squint', uve: 'Uveitis' };
 
-/* anatomy */
-$('#eye').innerHTML = `<defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
-<mask id="edge" maskUnits="userSpaceOnUse" x="-192" y="0" width="1244" height="700"><rect x="-150" y="38" width="1100" height="624" fill="#fff" filter="url(#soft)"/></mask>
-<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1.0" stop-color="#fff" stop-opacity=".6"/></radialGradient></defs>
-<image href="film/model.jpg" x="-192" y="0" width="1244" height="700" mask="url(#edge)"/>
+/* anatomy. The picture's soft edge is baked into the file: a live mask here ran at 7 frames a second in Safari */
+$('#eye').innerHTML = `<defs><radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1.0" stop-color="#fff" stop-opacity=".6"/></radialGradient></defs>
+<image href="film/model-soft.jpg" x="-192" y="0" width="1244" height="700"/>
 <rect class="veil" x="-900" y="-900" width="3000" height="2600" fill="url(#spot)"/>
 <g><path class="ray" d="M-700 322 L132 322 L268 332 L624 350"/><path class="ray" d="M-700 378 L132 378 L268 366 L624 350"/></g>
 <g class="beam" stroke="#c4452a">${[-3,-2,-1,0,1,2,3].map(i => `<path d="M-700 ${350 + i * 9} L${116 + Math.abs(i) * 3} ${350 + i * 15}"/>`).join('')}</g><circle class="ring" r="90"/>`;
@@ -39,7 +37,7 @@ function activate(i) { if (i === act) return; act = i; const s = SERVICES[i]; co
 activate(0);
 $('#jump').innerHTML = [...new Set(SERVICES.map(s => s.k))].map(k => `<button data-k="${k}">${t(ABOUT[k])}</button>`).join('');
 // the picture and the words hold still while you scroll, and change one topic at a time. Short screens and reduced motion keep the plain list
-const atlas = $('.atlas'), deck = $('.deck'), N = rows.length; let turn = false;
+const atlas = $('.atlas'), thread = $('.thread'), deck = $('.deck'), N = rows.length; let turn = false;
 const hold = () => { turn = !still && innerHeight >= 560; atlas.classList.toggle('turn', turn); }; hold(); addEventListener('resize', hold);
 const topic = i => hop(() => scrollY + atlas.getBoundingClientRect().top + (atlas.offsetHeight - deck.offsetHeight) * (i + .4) / N);
 $('#jump').onclick = e => { const i = SERVICES.findIndex(s => s.k === e.target.dataset.k); if (i < 0) return; const r = rows[i]; if (turn) topic(i); else r.scrollIntoView({ block: innerWidth > 760 ? 'center' : 'start' }); r.tabIndex = -1; r.focus({ preventScroll: true }); };
@@ -67,7 +65,7 @@ function tick() {
   if (Math.abs(y - py) > 6) { top.classList.toggle('up', y > py && y > 60 && !menu.classList.contains('show')); py = y; }
   const a = atlas.getBoundingClientRect();
   if (a.top < vh && a.bottom > 0) {
-    if (turn) { const f = Math.min(1, Math.max(0, -a.top / (a.height - deck.offsetHeight))); atlas.style.setProperty('--go', f); if (Math.abs(f * N - act - .5) > .57) activate(Math.min(N - 1, Math.floor(f * N))); }
+    if (turn) { const f = Math.min(1, Math.max(0, -a.top / (a.height - deck.offsetHeight))); thread.style.setProperty('--go', f); if (Math.abs(f * N - act - .5) > .57) activate(Math.min(N - 1, Math.floor(f * N))); }
     else { const mid = innerWidth <= 760 ? vh * .7 : vh / 2; let b = 0, bd = 1e9;
     rows.forEach((r, i) => { const q = r.getBoundingClientRect(), k = Math.abs((q.top + q.bottom) / 2 - mid); if (k < bd) { bd = k; b = i; } }); activate(b); }
     const e = still ? 1 : .07; cam = cam.map((c, i) => c + (want[i] - c) * e);
@@ -135,7 +133,7 @@ land.innerHTML = `<defs><path id="isle" d="${shape}"/><linearGradient id="ground
 <g fill="none" stroke="#fff" stroke-linejoin="round">${[120, 84, 52, 26].map((w, i) => `<use class="tide" style="animation-delay:${-i * 1.1}s" href="#isle" stroke-width="${w}" stroke-opacity=".2"/>`).join('')}</g>
 <g stroke="#5f8fc4" stroke-linejoin="round" fill="#5f8fc4" transform="translate(5 11)">${[14, 9, 4].map(w => `<use href="#isle" stroke-width="${w}" opacity=".10"/>`).join('')}</g>
 <use href="#isle" y="5" fill="#cfae74"/><use href="#isle" y="2.5" fill="#e6cfa3"/><use href="#isle" fill="url(#ground)" stroke="#fff" stroke-width="1"/>
-<path id="trail" fill="none" stroke="var(--gold)" stroke-linecap="round"/><circle id="flyer" fill="var(--red)" stroke="#fff" opacity="0"/><path id="route" fill="none" stroke="var(--gold)" stroke-linecap="round"/><circle id="spark" fill="#fff" stroke="var(--gold)" opacity="0"/>`;
+<path id="route" fill="none" stroke="var(--gold)" stroke-linecap="round"/><circle id="spark" fill="#fff" stroke="var(--gold)" opacity="0"/>`;
 const people = k => DOCTORS.filter(x => x.centre.includes(k)), clinic = k => people(k).filter(x => /^(Datin )?Dr/.test(x.name) && !/anaesth/i.test(x.role));
 $('#pins').innerHTML = Object.entries(PLACE).map(([k, p]) => `<button tabindex="-1" class="pin ${p[2]}" data-k="${k}"><i></i><span>${t(cname(k).city)}</span></button>`).join('');
 $('#cities').innerHTML = CENTRES.map(c => `<button data-k="${c.k}" aria-pressed="false">${t(c.city)}</button>`).join('') + '<button data-k="" class="whole" aria-pressed="true">' + t('Whole map') + '</button>';
@@ -166,42 +164,11 @@ function pick(k, quiet) { const was = PLACE[picked] || PLACE.kl; select(k, quiet
   const p = PLACE[k]; trip = null; route.removeAttribute('d'); spark.setAttribute('opacity', 0);
   if (p && p !== was) { route.setAttribute('d', arc(was, p)); trip = route.getTotalLength(); route.style.strokeDasharray = trip; }
   fly(goal(k)); }
-/* the tour: the section holds still while you scroll, and scrolling flies the map from north to south, then across to Borneo */
-const STOPS = ['', 'penang', 'ipoh', 'kl', 'klang', 'seremban', 'melaka', 'johor', 'sg', 'kuching', 'sibu', 'mm'], centres = $('#centres'), STEP = .36; // STEP: screens of scrolling per centre
-let touring = false, leg = -1, sat = 0, sy = -1, parked = null;
-function plan() { touring = !still && !phone() && innerHeight >= 560; // phones scroll straight past the map
-  centres.classList.toggle('tour', touring); centres.style.height = touring ? `calc(100svh + ${(STOPS.length - 1) * STEP * 100}svh)` : ''; mw = land.clientWidth; mh = land.clientHeight; }
-const stopAt = k => { const r = centres.getBoundingClientRect(); return scrollY + r.top + (r.height - $('.hold').offsetHeight) * STOPS.indexOf(k) / (STOPS.length - 1); };
-function between(a, b, f) { const from = goal(a), to = goal(b), hop = Math.max(0, Math.log(Math.hypot(to.x - from.x, to.y - from.y) * 1.5 / Math.max(from.w, to.w))), e = f * .35 + f * f * (3 - 2 * f) * .65; return { e, x: mix2(from.x, to.x, e), y: mix2(from.y, to.y, e), w: Math.exp(mix2(Math.log(from.w), Math.log(to.w), e) + hop * Math.sin(Math.PI * e)) }; }
-// before anyone touches it, a line keeps drawing the whole journey and each pin lights up as it passes
-const trail = $('#trail'), flyer = $('#flyer'), sites = STOPS.filter(k => PLACE[k]); trail.setAttribute('d', sites.slice(1).map((k, i) => { const c = arc(PLACE[sites[i]], PLACE[k]); return i ? c.replace(/^M[^Q]*/, '') : c; }).join(''));
-const far = trail.getTotalLength(); trail.style.strokeDasharray = far; trail.style.strokeDashoffset = far; let lit = true, began = 0;
-function invite(now, on) { if (!on) { if (lit) { lit = false; began = 0; trail.style.opacity = 0; flyer.setAttribute('opacity', 0); pins.forEach(b => b.classList.remove('hit')); } return; }
-  lit = true; began ||= now; const c = (now - began) % 8200, u = Math.min(1, c / 6400), fade = Math.min(1, (8200 - c) / 700), q = trail.getPointAtLength(far * u), s = mw / view0.w;
-  trail.style.opacity = fade; trail.style.strokeWidth = 2.6 / s; trail.style.strokeDashoffset = far * (1 - u); flyer.setAttribute('cx', q.x); flyer.setAttribute('cy', q.y); flyer.setAttribute('r', 7 / s); flyer.style.strokeWidth = 3 / s; flyer.setAttribute('opacity', u < 1 ? 1 : 0);
-  pins.forEach(b => { const p = PLACE[b.dataset.k]; b.classList.toggle('hit', u < 1 && Math.hypot(X(p[0]) - q.x, Y(p[1]) - q.y) < 34); }); }
-function tour(now) { requestAnimationFrame(tour); if (!touring) return;
-  const r = centres.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; invite(now, !picked && leg <= 0);
-  if (scrollY !== sy) { sy = scrollY; sat = now; if (parked !== null && Math.abs(sy - parked) > 6) { parked = null; flight = null; leg = -1; } }
-  if (parked !== null) return; // a city was picked by hand: that flight has the map until the next scroll
-  const n = STOPS.length - 1, p = Math.min(1, Math.max(0, -r.top / (r.height - $('.hold').offsetHeight))) * n, i = Math.min(n - 1, Math.floor(p)), near = Math.round(p);
-  if (STOPS[near] !== picked) select(STOPS[near]), clear();
-  const f = now - sat > 260 ? near - i : p - i, to = between(STOPS[i], STOPS[i + 1], f), enter = Math.max(0, r.top / innerHeight); to.w *= 1 + enter * .7; to.y -= enter * 160; // paused halfway: settle on the nearest centre
-  if (leg !== i) { leg = i; const a = PLACE[STOPS[i]], b = PLACE[STOPS[i + 1]]; trip = null; route.removeAttribute('d'); if (a && b) { route.setAttribute('d', arc(a, b)); trip = route.getTotalLength(); route.style.strokeDasharray = trip; } sat2 = to.e; }
-  const v = view0, k = .14, d = Math.abs(to.x - v.x) + Math.abs(to.y - v.y) + Math.abs(to.w - v.w) + Math.abs(to.e - sat2) * 100; if (d < .3) return;
-  sat2 += (to.e - sat2) * k; view0 = { x: mix2(v.x, to.x, k), y: mix2(v.y, to.y, k), w: mix2(v.w, to.w, k) };
-  if (trip) { route.style.strokeDashoffset = trip * (1 - sat2); const q = route.getPointAtLength(trip * sat2); spark.setAttribute('cx', q.x); spark.setAttribute('cy', q.y); spark.setAttribute('opacity', Math.min(1, 8 * sat2 * (1 - sat2))); } else spark.setAttribute('opacity', 0);
-  paint(view0); }
-let sat2 = 0; // how far along the current leg the line is drawn
-// picking a city by hand flies straight there, and lines the scroll up with it so the tour carries on from that city
-function go(k) { if (!touring) return pick(k); parked = Math.round(stopAt(k)); scrollTo({ top: parked, behavior: 'instant' }); sy = scrollY; pick(k); }
-if (still) $('#centres .head p').textContent = t('Pick a city to fly there. All Malaysian centres close on Sundays and public holidays.');
-const fit = () => { mw = land.clientWidth; mh = land.clientHeight; pins.forEach(b => b.w = 0); flight = null; view0 = goal(picked); plan(); clear(); paint(view0); }; addEventListener('resize', fit); document.fonts?.ready.then(fit); fit();
-map.onclick = e => { const b = e.target.closest('[data-k]'); if (b) return go(b.dataset.k); const g = e.target.closest('[data-docs]'); if (g) { $('#f2').value = g.dataset.docs; $('#f1').value = $('#f3').value = ''; all = false; docs(); hop(topOf($('#doctors'))); } const o = e.target.closest('[data-book]'); if (o) { $('#b2').value = o.dataset.book; book(); } };
+const fit = () => { mw = land.clientWidth; mh = land.clientHeight; pins.forEach(b => b.w = 0); flight = null; view0 = goal(picked); clear(); paint(view0); }; addEventListener('resize', fit); document.fonts?.ready.then(fit); fit();
+map.onclick = e => { const b = e.target.closest('[data-k]'); if (b) return pick(b.dataset.k); const g = e.target.closest('[data-docs]'); if (g) { $('#f2').value = g.dataset.docs; $('#f1').value = $('#f3').value = ''; all = false; docs(); hop(topOf($('#doctors'))); } const o = e.target.closest('[data-book]'); if (o) { $('#b2').value = o.dataset.book; book(); } };
 $('#fcities').innerHTML = CENTRES.map(c => `<a href="#centres" data-city="${c.k}">${t(c.city)}</a>`).join('');
-$('#fcities').onclick = e => { const k = e.target.dataset.city; if (!k) return; if (touring) { e.preventDefault(); hop(() => stopAt(k)); } else pick(k, true); };
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); map.classList.add('in'); if (!touring) pick('kl', true); } }, { threshold: .12 }).observe(map);
-requestAnimationFrame(tour);
+$('#fcities').onclick = e => { const k = e.target.dataset.city; if (k) pick(k, true); };
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); map.classList.add('in'); if (!picked) pick('kl', true); } }, { threshold: innerWidth > 760 ? .4 : .12 }).observe(map);
 
 /* insurance: a wall of logos you can search */
 const wall = $('#wall'), q = $('#q'), reply = $('#reply'); let kind = 'ins', chosen = '';

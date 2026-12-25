@@ -241,8 +241,6 @@ You may not need to pay for surgery up front. Our counsellors can check your cov
 You can usually pay and claim back. Our counsellors can tell you how. == 通常可以先付款，再索偿。我们的辅导员会告诉您怎么做。 == Biasanya anda boleh bayar dahulu dan tuntut semula. Kaunselor kami boleh menerangkan caranya.
 Panel list dated February 2025. Not listed? You can usually pay and claim back. == 名单更新于 2025 年 2 月。不在名单内？通常可以先付款，再向保险公司索偿。 == Senarai panel bertarikh Februari 2025. Tiada dalam senarai? Biasanya anda boleh bayar dahulu dan tuntut semula.
 Find a centre near you. == 查找离您最近的中心。 == Cari pusat berhampiran anda.
-Pick a city to fly there. All Malaysian centres close on Sundays and public holidays. == 选择城市，地图会带您前往。马来西亚各中心在星期日和公共假期休息。 == Pilih bandar untuk terbang ke sana. Semua pusat di Malaysia tutup pada hari Ahad dan cuti umum.
-Scroll to travel between our centres, or pick a city. All Malaysian centres close on Sundays and public holidays. == 向下滚动，逐一浏览各中心，或直接选择城市。马来西亚各中心在星期日和公共假期休息。 == Tatal untuk melawat setiap pusat kami, atau pilih bandar. Semua pusat di Malaysia tutup pada hari Ahad dan cuti umum.
 Choose a centre == 选择中心 == Pilih pusat
 Whole map == 整张地图 == Seluruh peta
 At this address until the move on 11 January 2027 == 2027 年 1 月 11 日搬迁前，仍在此地址 == Di alamat ini sehingga perpindahan pada 11 Januari 2027
@@ -283,7 +281,7 @@ Personal data notice == 个人数据保护通知 == Notis data peribadi
 Design prototype. Content needs ISEC approval and a KKLIU advertising number before launch. == 设计样本。内容须经 ISEC 批准，并取得 KKLIU 广告编号后才能推出。 == Prototaip reka bentuk. Kandungan memerlukan kelulusan ISEC dan nombor iklan KKLIU sebelum dilancarkan.
 Call == 致电 == Telefon
 Book == 预约 == Tempah
-Scroll to travel between our centres, or pick a city. == 向下滚动，逐一浏览各中心，或直接选择城市。 == Tatal untuk melawat setiap pusat kami, atau pilih bandar.
+Pick a city to see its centre. == 选择城市，查看该中心。 == Pilih bandar untuk melihat pusatnya.
 Tap a city to see its centre. == 点选城市，查看该中心。 == Ketik bandar untuk melihat pusatnya.
 All Malaysian centres close on Sundays and public holidays. == 马来西亚各中心在星期日和公共假期休息。 == Semua pusat di Malaysia tutup pada hari Ahad dan cuti umum.
 All about cataract surgery == 白内障手术详情 == Semua tentang pembedahan katarak

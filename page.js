@@ -38,10 +38,9 @@ const PARTS = { lens: [272, 345, 430, 84], vitreous: [440, 338, 862, 196] };
 let cam, want, paintEye;
 if ($('#eye')) {
   const svg = $('#eye'), op = !!$('#svc');
-  svg.innerHTML = `<defs><filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter><filter id="tiny"><feGaussianBlur stdDeviation="1.6"/></filter>
-<mask id="edge" maskUnits="userSpaceOnUse" x="-192" y="0" width="1244" height="700"><rect x="-150" y="38" width="1100" height="624" fill="#fff" filter="url(#soft2)"/></mask>
+  svg.innerHTML = `<defs><filter id="tiny"><feGaussianBlur stdDeviation="1.6"/></filter>
 <radialGradient id="cloud"><stop offset="0" stop-color="#d9bd80"/><stop offset=".7" stop-color="#e8d9b2" stop-opacity=".95"/><stop offset="1" stop-color="#efe6cf" stop-opacity=".75"/></radialGradient><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f6f9fd"/><stop offset=".5" stop-color="#9fb2cc"/><stop offset="1" stop-color="#5f7698"/></linearGradient><linearGradient id="iol"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#bfe0ff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs>
-<image href="film/model.jpg" x="-192" y="0" width="1244" height="700" mask="url(#edge)"/>` + (op ? `
+<image href="film/model-soft.jpg" x="-192" y="0" width="1244" height="700"/>` + (op ? `
 <g class="cloud"><ellipse cx="271" cy="348" rx="36" ry="86" fill="url(#cloud)" filter="url(#tiny)"/></g>
 <g class="see"><path class="ray" d="M-700 322 L132 322 L268 332 L624 350"/><path class="ray" d="M-700 378 L132 378 L268 366 L624 350"/></g>
 <g class="bits">${[[262, 300, 9], [282, 322, 7], [268, 352, 10], [284, 378, 8], [262, 398, 7], [275, 280, 6]].map(([x, y, r], i) => `<path d="M${x - r} ${y} l${r} ${-r * .9} l${r} ${r * .7} l${-r * .5} ${r}Z" style="--dx:${252 - x}px;--dy:${330 - y}px;animation-delay:${-i * .37}s"/>`).join('')}</g>
@@ -63,7 +62,7 @@ if ($('#svc')) {
   step(0); cam = want;
   const hold = () => { turn = !still && innerHeight >= 560; atlas.classList.toggle('turn', turn); }; hold(); addEventListener('resize', hold);
   jobs.push(vh => { const a = atlas.getBoundingClientRect(); if (a.top > vh || a.bottom < 0) return;
-    if (turn) { const f = clamp(-a.top / (a.height - deck.offsetHeight)); atlas.style.setProperty('--go', f); if (Math.abs(f * N - act - .5) > .57) step(Math.min(N - 1, Math.floor(f * N))); }
+    if (turn) { const f = clamp(-a.top / (a.height - deck.offsetHeight)); $('.thread').style.setProperty('--go', f); if (Math.abs(f * N - act - .5) > .57) step(Math.min(N - 1, Math.floor(f * N))); }
     else { const mid = vh * (wide() ? .5 : .7); step(rows.map((r, i) => { const q = r.getBoundingClientRect(); return [Math.abs((q.top + q.bottom) / 2 - mid), i]; }).sort((x, y) => x[0] - y[0])[0][1]); }
     paintEye(); });
 }
